@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BotOrNot Repo</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <header class="header">
+      <div class="logo">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+        </svg>
+        <h1>BotOrNot</h1>
+      </div>
+      <button id="settings-btn" class="icon-btn" title="Settings">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3"/>
+          <path d="M12 1v6m0 6v6m4.22-10.22l4.24-4.24M6.34 6.34L2.1 2.1m17.8 17.8l-4.24-4.24M6.34 17.66l-4.24 4.24M23 12h-6m-6 0H1m20.07-4.93l-4.24 4.24M6.34 6.34l-4.24-4.24"/>
+        </svg>
+      </button>
+    </header>
+
+    <div class="stats-bar">
+      <div class="stat">
+        <span class="stat-value" id="scan-count">0</span>
+        <span class="stat-label">Scanned</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="ai-count">0</span>
+        <span class="stat-label">AI Detected</span>
+      </div>
+      <div class="stat">
+        <span class="stat-value" id="avg-confidence">0%</span>
+        <span class="stat-label">Avg Confidence</span>
+      </div>
+    </div>
+
+    <button id="scan-page-btn" class="btn-primary full-width">
+      Scan Current GitHub Page
+    </button>
+
+    <div class="section-title">Import Data</div>
+    <div id="drop-zone" class="drop-zone">
+      <input type="file" id="file-input" accept=".json,.csv,.txt,.png,.jpg,.jpeg" class="hidden">
+      <label for="file-input" class="drop-label">
+        <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+        </svg>
+        <span>Drop scan history or screenshots here</span>
+        <span class="subtext">Supports JSON, CSV, Images</span>
+      </label>
+    </div>
+
+    <form id="add-form" class="add-form">
+      <input 
+        type="url" 
+        id="url-input" 
+        placeholder="https://github.com/owner/repo/issues/123" 
+        required
+        class="text-input"
+      >
+      <button type="submit" class="btn-secondary">Add</button>
+    </form>
+
+    <div class="section-title">Detected Items</div>
+    <div id="items-list" class="items-list"></div>
+
+    <div id="empty-state" class="empty-state hidden">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 12h6m-6 4h6m2 5H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2z"/>
+      </svg>
+      <p>No items yet</p>
+      <p class="subtext">Scan a GitHub issue or PR to begin</p>
+    </div>
+
+    <div class="actions">
+      <button id="report-btn" class="btn-primary">
+        Generate Report
+      </button>
+      <button id="clear-btn" class="btn-danger">
+        Clear History
+      </button>
+    </div>
+
+    <footer class="footer">
+      <p>Inspired by community feedback</p>
+      <p class="subtext">Protecting open source from AI slop</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
